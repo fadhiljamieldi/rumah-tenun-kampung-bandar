@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumah Tenun Kampung Bandar - Keanggunan Wastra Melayu</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           CSS VARIABLES (DARK THEME / NAVY & GOLD)
+           ========================================= */
+        :root {
+            --primary: #D4AF37; /* Elegant Gold */
+            --primary-hover: #F4D03F; /* Lighter Gold */
+            --accent: #D4AF37; /* Gold Accent */
+            --bg-color: #0B1120; /* Deep Navy Background */
+            --surface: #111827; /* Slightly lighter dark for cards */
+            --text-main: #F3F4F6; /* White/Light Gray Text */
+            --text-muted: #9CA3AF; /* Muted Text */
+            --border: #1F2937; /* Dark Border */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* =========================================
+           RESET & BASE
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Penting agar scroll ke WhatsApp mulus */
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: #FFFFFF; 
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* =========================================
+           BUTTONS
+           ========================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #0B1120; 
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: #0B1120;
+        }
+
+        /* =========================================
+           SECTION TITLES
+           ========================================= */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           NAVBAR
+           ========================================= */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(11, 17, 32, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 50%; height: 100%;
+            background-color: #0F172A; 
+            z-index: -1;
+            border-bottom-left-radius: 100px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 600px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            border: 2px solid var(--primary);
+            transform: translate(15px, 15px);
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+
+        /* =========================================
+           MOTIF SECTION
+           ========================================= */
+        .motif-section {
+            padding: 60px 0;
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .motif-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .motif-item {
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .motif-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .motif-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--bg-color);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .motif-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .motif-item:hover .motif-icon {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .motif-item h4 {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* =========================================
+           PRODUCTS SECTION
+           ========================================= */
+        .products-section {
+            padding: 120px 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            background-color: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+        }
+
+        .product-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .product-img {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-content {
+            padding: 30px;
+        }
+
+        .product-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .product-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .product-link {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .product-link:hover {
+            color: var(--primary-hover);
+            gap: 12px; 
+        }
+
+        /* =========================================
+           ADVANTAGES SECTION
+           ========================================= */
+        .advantages-section {
+            padding: 100px 0;
+            background-color: #0F172A; 
+            position: relative;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .advantage-card {
+            padding: 30px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .advantage-card:hover {
+            background-color: rgba(255,255,255,0.02);
+            border-color: var(--primary);
+        }
+
+        .advantage-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .advantage-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .advantage-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           TESTIMONIALS SECTION
+           ========================================= */
+        .testimonials-section {
+            padding: 120px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            color: rgba(212, 175, 55, 0.1);
+        }
+
+        .stars {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .quote {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .profile-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .profile-info h4 {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .profile-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           FAQ SECTION
+           ========================================= */
+        .faq-section {
+            padding: 100px 0;
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+        }
+
+        .faq-left h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .faq-left p {
+            color: var(--text-muted);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-question {
+            padding: 24px 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-main);
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-question i {
+            color: var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            color: var(--text-muted);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 24px;
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* =========================================
+           CTA BANNER
+           ========================================= */
+        .cta-section {
+            padding: 80px 0;
+        }
+
+        .cta-banner {
+            background: linear-gradient(rgba(11, 17, 32, 0.85), rgba(11, 17, 32, 0.85)), url('https://www.upload.ee/image/20014737/clipboard_upped_66037225.png') center/cover;
+            border-radius: 24px;
+            padding: 80px 60px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .cta-banner h2 {
+            color: #fff;
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-banner p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+
+        .btn-accent {
+            background-color: var(--primary);
+            color: #0B1120;
+            border: none;
+        }
+
+        .btn-accent:hover {
+            background-color: var(--primary-hover);
+            color: #0B1120;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background-color: #050914; 
+            color: #fff;
+            padding: 80px 0 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            max-width: 300px;
+        }
+
+        .newsletter {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter input {
+            flex-grow: 1;
+            padding: 12px 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .newsletter input:focus {
+            border-color: var(--primary);
+        }
+
+        .newsletter button {
+            padding: 12px 24px;
+            border-radius: 4px;
+            background-color: var(--primary);
+            color: #0B1120;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .footer-links h4 {
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+        }
+
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+           ========================================= */
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3rem; }
+            .hero-grid { gap: 40px; }
+            .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .faq-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } 
+            .hero { padding-top: 140px; text-align: center; }
+            .hero::before { display: none; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-desc { margin: 0 auto 30px; }
+            .hero-buttons { justify-content: center; }
+            .hero-image img { height: 400px; }
+            .hero-image::after { display: none; }
+            
+            .products-grid { grid-template-columns: 1fr; }
+            .advantages-grid { grid-template-columns: 1fr; }
+            .cta-banner { padding: 60px 20px; }
+            .cta-banner h2 { font-size: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                 <img src="https://www.upload.ee/image/20014733/KELOMPOK_4_SIKB_A-Photoroom.png" alt="Rumah Tenun Kampung Bandar" style="height: 49px; width: auto; object-fit: contain;">
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#produk">Produk</a></li>
+                    <li><a href="#motif">Ragam Motif</a></li>
+                    <li><a href="#keunggulan">Keunggulan</a></li>
+                    <li><a href="#testimoni">Testimoni</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <a href="#kontak" class="btn btn-outline" style="padding: 10px 24px;">Hubungi Kami</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                         </i> Wastra Budaya & Tenun Tradisional Khas Melayu
+                    </div>
+                    <h1 class="hero-title">Melestarikan Keanggunan <span>Seni Tenun</span> Kampung Bandar</h1>
+                    <p class="hero-desc">Menghadirkan tenun songket berkualitas tinggi, tajak istimewa, peci Melayu, batik autentik, dan cenderamata khas hasil sentuhan tangan pengrajin lokal berpengalaman.</p>
+                    <div class="hero-buttons">
+                        <a href="#produk" class="btn btn-primary">Lihat Koleksi</a>
+                        <a href="#kontak" class="btn btn-outline">Kunjungi Workshop</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://www.upload.ee/image/20014727/clipboard_upped_81169937.png" alt="Tenun Tradisional Melayu">
+                </div>
+            </div>
+        </section>
+
+        <!-- MOTIF SECTION -->
+        <section class="motif-section" id="motif">
+            <div class="container">
+                <div class="motif-grid">
+                    
+                    <div class="motif-item">
+                        <div class="motif-icon">
+                            <img src="https://www.upload.ee/image/20014712/pucuk__rebung.png" alt="Motif Pucuk Rebung">
+                        </div>
+                        <h4>Pucuk Rebung</h4>
+                    </div>
+                    
+                    <div class="motif-item">
+                        <div class="motif-icon">
+                            <img src="https://www.upload.ee/image/20014717/siku_keluang.png" alt="Motif Siku Keluang">
+                        </div>
+                        <h4>Siku Keluang</h4>
+                    </div>
+                    
+                    <div class="motif-item">
+                        <div class="motif-icon">
+                            <img src="https://www.upload.ee/image/20014714/keluk_pakis.png" alt="Motif Kelok Pakis">
+                        </div>
+                        <h4>Keluk Pakis</h4>
+                    </div>
+                    
+                    <div class="motif-item">
+                        <div class="motif-icon">
+                            <img src="https://www.upload.ee/image/20014715/lebah_begayut.png" alt="Motif Lebah Bergayut">
+                        </div>
+                        <h4>Lebah Bergayut</h4>
+                    </div>
+                    
+                    <div class="motif-item">
+                        <div class="motif-icon">
+                            <img src="https://www.upload.ee/image/20014716/siku_awan.png" alt="Motif Siku Awan">
+                        </div>
+                        <h4>Siku Awan</h4>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="products-section" id="produk">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Koleksi Eksklusif</span>
+                    <h2 class="section-title">Produk & Kriya Unggulan</h2>
+                    <p class="section-desc">Karya tenun dan kerajinan khas Melayu berdasarkan motif tinggi untuk busana resmi, adat, dan cenderamata.</p>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://www.upload.ee/image/20014723/clipboard_upped_67052691.png" alt="Kain Tenun Songket">
+                        </div>
+                        <div class="product-content">
+                            <h3>Kain Tenun Songket</h3>
+                            <p>Tenun songket Riau berkualitas tinggi yang dipintal dengan benang emas & perak pilihan, menghasilkan motif pakem buatan manusia dan berkelas.</p>
+                            <a href="#kontak" class="product-link">Pesan Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://www.upload.ee/image/20014722/clipboard_upped_61797977.png" alt="Tanjak Tradisional">
+                        </div>
+                        <div class="product-content">
+                            <h3>Tanjak Tradisional</h3>
+                            <p>Mahkota kepala adat Melayu yang gagah dan berwibawa dengan lipatan pakem tradisional (Bentuk Menyongsong Angin, Dendam Tak Sudah, dll).</p>
+                            <a href="#kontak" class="product-link">Pesan Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://www.upload.ee/image/20014718/clipboard_upped_70951402.png" alt="Peci Melayu">
+                        </div>
+                        <div class="product-content">
+                            <h3>Peci Melayu</h3>
+                            <p>Penutup kepala khas Melayu yang rapi, nyaman, dan elegan. Dilengkapi dengan sulaman benang emas detail untuk melengkapi ragam busana adat maupun perhelatan resmi.</p>
+                            <a href="#kontak" class="product-link">Pesan Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://www.upload.ee/image/20014721/clipboard_upped_15927770.png" alt="Gantungan Kunci Cenderamata">
+                        </div>
+                        <div class="product-content">
+                            <h3>Souvenir & Cenderamata</h3>
+                            <p>Gantungan kunci eksklusif dengan motif tenun songket khas Melayu. Pilihan cenderamata yang unik dan berkesan untuk kenang-kenangan tamu kehormatan.</p>
+                            <a href="#kontak" class="product-link">Pesan Sekarang <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADVANTAGES SECTION -->
+        <section class="advantages-section" id="keunggulan">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Mengapa Memilih Kami</span>
+                    <h2 class="section-title">Keunggulan Rumah Tenun</h2>
+                    <p class="section-desc">Komitmen kami dalam merawat keaslian tradisi dan menghasilkan karya tenun bermutu prima.</p>
+                </div>
+                
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <div class="advantage-number">01</div>
+                        <h3>100% Tenun Asli</h3>
+                        <p>Ditenun manual helai demi helai menggunakan Alat Tenun Bukan Mesin (ATBM) oleh pengrajin berpengalaman.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-number">02</div>
+                        <h3>Bahan Premium</h3>
+                        <p>Kombinasi bahan katun dan sutra pilihan dengan benang emas/perak yang tahan lama dan tidak mudah kusam.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-number">03</div>
+                        <h3>Motif Filosofis</h3>
+                        <p>Menjaga tinggi kesakralan filosofi adat Melayu pada setiap helai kain, sarat doa dan penghormatan luhur.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-number">04</div>
+                        <h3>Kustom Desain</h3>
+                        <p>Kami menerima pesanan seragam adat, hiasan, hingga suvenir eksklusif berskala besar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section class="testimonials-section" id="testimoni">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Ulasan Pelanggan</span>
+                    <h2 class="section-title">Apresiasi & Testimoni</h2>
+                    <p class="section-desc">Pengalaman berharga para pelanggan, kolektor wastra, dan pemangku adat.</p>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <!-- Testi 1 -->
+                    <div class="testimonial-card">
+                        <i class="fa-solid fa-quote-right quote-icon"></i>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote">"Kain tenun songket motif Pucuk Rebung karya Rumah Tenun sangat memukau! Detail dan kerapian benang emasnya luar biasa."</p>
+                        <div class="profile">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Dalin Ratna" class="profile-img">
+                            <div class="profile-info">
+                                <h4>Dalin Ratna Juwita</h4>
+                                <p>Pemerhati Wastra Nusantara</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testi 2 -->
+                    <div class="testimonial-card">
+                        <i class="fa-solid fa-quote-right quote-icon"></i>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote">"Membeli 50 tanjak Melayu model Dendam Tak Sudah untuk acara keluarga. Hasilnya rapi, detail budaya, dan sangat berwibawa."</p>
+                        <div class="profile">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Tengku Indra" class="profile-img">
+                            <div class="profile-info">
+                                <h4>Tengku Indra Syahputra</h4>
+                                <p>Praktisi Festival Seni Budaya</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testi 3 -->
+                    <div class="testimonial-card">
+                        <i class="fa-solid fa-quote-right quote-icon"></i>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote">"Kunjungan ke workshop sangat berkesan! Kami belajar melihat proses menenun ATBM dan membeli suvenir kipas tenun yang cantik."</p>
+                        <div class="profile">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Ahmad Nurhadi" class="profile-img">
+                            <div class="profile-info">
+                                <h4>Ahmad Nurhadi</h4>
+                                <p>Wisatawan Budaya, Jakarta</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section class="faq-section" id="faq">
+            <div class="container faq-grid">
+                <div class="faq-left">
+                    <span class="section-subtitle">Pusat Bantuan</span>
+                    <h2 class="section-title" style="margin-bottom: 20px;">Pertanyaan Seputar Tenun</h2>
+                    <p>Informasi penting mengenai proses pembuatan, pemesanan kustom, dan perawatan kain songket tradisional kami.</p>
+                </div>
+                <div class="faq-accordion">
+                    <div class="faq-item active">
+                        <div class="faq-question">
+                            <span>Berapa lama proses pembuatan kain tenun songket?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Tergantung pada kerumitan motif. Untuk sekali kain songket penuh motif, proses pembuatan manual dengan ATBM memakan waktu antara 2 hingga 4 minggu.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Apakah bisa memesan motif atau warna khusus?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Ya, kami menerima pesanan kustom (custom order) untuk warna dasar kain, kombinasi benang emas/perak, jenis motif, hingga model lipatan tanjak sesuai pakem adat.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Bagaimana cara merawat kain tenun songket?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Kain songket sebaiknya tidak dicuci dengan mesin. Cukup diangin-anginkan, dijauhkan dari bahan kimia, dan disimpan di dalam lemari dengan penyerap kelembapan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="cta-section" id="kontak">
+            <div class="container">
+                <div class="cta-banner">
+                    <h2>Bawa Pulang Keindahan Budaya Melayu</h2>
+                    <p>Kunjungi workshop kami atau pesan kain tenun serta suvenir impian Anda secara langsung dari perajin.</p>
+                    <!-- Tombol WhatsApp -->
+                    <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-accent">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Konsultasi via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo" style="display: block; margin-bottom: 20px;">
+                        <img src="https://www.upload.ee/image/20014733/KELOMPOK_4_SIKB_A-Photoroom.png" alt="Logo Kelompok 4 SIKB A" style="height: 40px; width: auto; object-fit: contain;">
+                    </a>
+                    <p>Pusat Edukasi, Pelestarian Kriya, dan Kerajinan Tenun Songket Tradisional Melayu di Kampung Bandar, Pekanbaru, Riau.</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Email Anda">
+                        <button type="button">Kirim</button>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Koleksi</h4>
+                    <ul>
+                        <li><a href="#">Kain Songket</a></li>
+                        <li><a href="#">Tanjak Melayu</a></li>
+                        <li><a href="#">Peci Melayu</a></li>
+                        <li><a href="#">Cenderamata</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Perusahaan</h4>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Profil Workshop</a></li>
+                        <li><a href="#">Karier</a></li>
+                        <li><a href="#">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <!-- BAGIAN YANG DIUBAH: IKUTI KAMI -->
+                <div class="footer-links">
+                    <h4>Ikuti Kami</h4>
+                    <ul>
+                        <li>
+                            <a href="https://www.instagram.com/rumahtenunkampung_bandar/" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-instagram"></i> Instagram
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.tiktok.com/@rumahtenunkampung_bandar" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-tiktok"></i> TikTok
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://web.facebook.com/profile.php?id=61594773976869&locale=id_ID" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-facebook"></i> Facebook
+                            </a>
+                        </li>
+                        <li>
+                            <!-- Link Shopee -->
+                            <a href="https://shopee.co.id/rumahtenunkampungbandar" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-bag-shopping"></i> Shopee
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- AKHIR BAGIAN YANG DIUBAH -->
+
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rumah Tenun Kampung Bandar. Hak Cipta Kelompok 4.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR FAQ & NAVBAR -->
+    <script>
+        // FAQ Accordion
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const parent = this.parentElement;
+                    
+                    // Close others
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        if (item !== parent) {
+                            item.classList.remove('active');
+                        }
+                    });
+
+                    // Toggle current
+                    parent.classList.toggle('active');
+                });
+            });
+
+            // Navbar Scroll Effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
+                    header.style.height = '70px';
+                } else {
+                    header.style.boxShadow = 'none';
+                    header.style.height = '90px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
